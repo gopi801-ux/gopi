@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Forever Proposal 💍</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    overflow-x: hidden;
+}
+
+/* ================= REGISTRATION LAYOUT ================= */
+#registrationLayout, .pageWithPhotos {
+    display: flex;
+    height: 100vh;
+    position: relative;
+}
+
+/* MOBILE FIX */
+@media (max-width: 768px) {
+    #registrationLayout, .pageWithPhotos {
+        flex-direction: column;
+    }
+}
+
+.side-photo {
+    width: 30%;
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.8s;
+    backface-visibility: hidden;
+}
+
+/* MOBILE FIX */
+@media (max-width: 768px) {
+    .side-photo {
+        width: 100%;
+        height: 30vh;
+    }
+}
+
+/* FLIP ANIMATION */
+.side-photo.flip {
+    transform: rotateY(180deg);
+}
+
+/* PLACEHOLDER FOR INITIAL IMAGES */
+.left-photo { background-image: url("img/1.jpg"); }
+.right-photo { background-image: url("img/2.jpg"); }
+
+.center-section {
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* MOBILE FIX */
+@media (max-width: 768px) {
+    .center-section {
+        width: 100%;
+        padding: 10px;
+    }
+}
+
+/* 3 Small Photos */
+.photo-gallery {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+/* MOBILE FIX */
+@media (max-width: 768px) {
+    .photo-gallery img {
+        width: 70px;
+        height: 70px;
+    }
+}
+
+.photo-gallery img {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 3px solid #ff4b7d;
+    transition: 0.4s ease;
+    cursor: pointer;
+}
+
+.photo-gallery img:hover {
+    transform: scale(1.2) rotate(5deg);
+    box-shadow: 0 0 20px #ff4b7d;
+}
+
+/* Form */
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0px 10px 30px rgba(0,0,0,0.3);
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+    z-index: 5;
+}
+
+/* MOBILE FIX */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+}
+
+input {
+    width: 80%;
+    padding: 10px;
+    margin: 10px;
+    border-radius: 20px;
+    border: 2px solid #ff4b7d;
+}
+
+/* MOBILE FIX */
+@media (max-width: 768px) {
+    input {
+        width: 90%;
+    }
+}
+
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 20px;
+    background-color: #ff4b7d;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #ff1e5a;
+    transform: scale(1.1);
+}
+
+/* Pages */
+.page, .pageWithPhotos {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.page.active, .pageWithPhotos.active { display: flex; }
+
+#countdown {
+    font-size: 40px;
+    color: #ff1e5a;
+    margin: 20px;
+}
+
+/* MOBILE FIX */
+@media (max-width: 768px) {
+    #countdown {
+        font-size: 28px;
+    }
+}
+
+/* ================= FLOATING HEARTS ================= */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+    pointer-events: none;
+    z-index: 3;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* Romantic Background */
+.romantic-bg {
+    background: linear-gradient(135deg, #ff0844, #ffb199, #ff6a88);
+    background-size: 400% 400%;
+    animation: gradientMove 6s ease infinite;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ================= FIREWORKS ================= */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 4;
+}
+
+/* LOVE MESSAGE */
+#loveMessage {
+    font-size: 38px;
+    font-weight: bold;
+    background: linear-gradient(90deg, #ff9a9e, #fad0c4, #ff6a88);
+    -webkit-background-clip: text;
+    color: transparent;
+    line-height: 1.5;
+    position: relative;
+}
+
+/* MOBILE FIX */
+@media (max-width: 768px) {
+    #loveMessage {
+        font-size: 24px;
+    }
+}
+
+/* SPARKLE EFFECT */
+.sparkle {
+    position: absolute;
+    font-size: 16px;
+    pointer-events: none;
+    animation: sparkleAnim 500ms ease forwards;
+}
+
+@keyframes sparkleAnim {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-20px) scale(2); }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+<canvas id="starsCanvas"></canvas>
+
+<!-- YOUR HTML REMAINS EXACTLY SAME -->
+
+<script>
+
+/* ======= FIX CANVAS RESIZE ======= */
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    starsCanvas.width = window.innerWidth;
+    starsCanvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resizeCanvas);
+
+</script>
+
+</body>
+</html>
+
+<canvas id="fireworks"></canvas>
+<canvas id="starsCanvas"></canvas>
+
+<!-- REGISTRATION PAGE -->
+<div id="registrationLayout">
+    <div class="side-photo left-photo"></div>
+    <div class="center-section">
+        <div class="photo-gallery">
+            <img src="img/2.jpg">
+            <img src="img/1.jpg">
+            <img src="img/3.jpg">
+        </div>
+        <div class="container">
+            <h1>Welcome My Love 💖</h1>
+            <p>Please Register to Continue</p>
+            <input type="text" id="name" placeholder="Enter Your Name">
+            <input type="password" id="password" placeholder="Enter Password">
+            <br>
+            <button id="submitBtn" onclick="goToPage2()">Submit</button>
+        </div>
+    </div>
+    <div class="side-photo right-photo"></div>
+</div>
+
+<!-- PAGE 2 WITH PHOTOS -->
+<div class="pageWithPhotos" id="page2">
+    <div class="side-photo left-photo"></div>
+    <div class="container">
+        <h1>Will You Be My Forever? 💍</h1>
+        <button id="yesBtn2" onclick="goToPage3()">Yes 💖</button>
+        <button onclick="moveNo(this)">No 😢</button>
+    </div>
+    <div class="side-photo right-photo"></div>
+</div>
+
+<!-- PAGE 3 WITH PHOTOS -->
+<div class="pageWithPhotos" id="page3">
+    <div class="side-photo left-photo"></div>
+    <div class="container">
+        <h1>Are You Ready For The Most Special Thing? ✨</h1>
+        <button id="yesBtn" onclick="startCountdown()">Yes 😍</button>
+        <button onclick="moveNo(this)">No 😜</button>
+        <div id="countdown"></div>
+    </div>
+    <div class="side-photo right-photo"></div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+    <div class="container">
+        <h1 id="loveMessage"></h1>
+        <p>You Are My Forever & Always 💍✨</p>
+    </div>
+</div>
+
+<script>
+let userName = "";
+
+/* ======= LOAD SAVED NAME & PASSWORD ======= */
+window.onload = () => {
+    const savedName = localStorage.getItem("foreverName");
+    const savedPass = localStorage.getItem("foreverPass");
+    if(savedName) document.getElementById("name").value = savedName;
+    if(savedPass) document.getElementById("password").value = savedPass;
+};
+
+/* ======= PAGE NAVIGATION WITH PASSWORD CHECK ======= */
+function goToPage2() {
+    let name = document.getElementById("name").value.trim();
+    let pass = document.getElementById("password").value.trim();
+    if(name !== "" && pass !== "") {
+        userName = name;
+        localStorage.setItem("foreverName", name);
+        localStorage.setItem("foreverPass", pass);
+
+        if(pass === "1486") {
+            // FLIP & CHANGE PHOTOS
+            flipAndChangePhotos(2); 
+            document.getElementById("registrationLayout").style.display = "none";
+            document.getElementById("page2").classList.add("active");
+        } else {
+            alert("Oops 💕 Wrong password! Only my heart knows it 😘 Try it with love 💖");
+        }
+    } else {
+        alert("Please fill all details 💕");
+    }
+}
+
+function goToPage3() {
+    flipAndChangePhotos(3); // change for page3
+    document.getElementById("page2").classList.remove("active");
+    document.getElementById("page3").classList.add("active");
+}
+
+/* ======= COUNTDOWN + MESSAGE ======= */
+function startCountdown() {
+    let count = 5;
+    let countdownDiv = document.getElementById("countdown");
+    countdownDiv.innerHTML = count;
+
+    let timer = setInterval(function() {
+        count--;
+        countdownDiv.innerHTML = count;
+        if(count <= 0) {
+            clearInterval(timer);
+            document.getElementById("page3").classList.remove("active");
+            document.getElementById("page4").classList.add("active");
+            document.body.classList.add("romantic-bg");
+
+            const loveMsg = `💘 My Sweetest ${userName} 💘\nFrom the day you came into my life, everything feels magical.\n I just want to say...\nI loveee youuu soooooo muchhh \nBhavy 💞✨`;
+            typeMessageWithSparkle(document.getElementById("loveMessage"), loveMsg, 120, 400);
+        }
+    }, 1000);
+}
+
+/* ======= TYPING EFFECT WITH LINE-BREAK PAUSE + SPARKLES ======= */
+function typeMessageWithSparkle(element, message, speed=120, lineBreakPause=400) {
+    element.innerHTML = "";
+    let i = 0;
+    function typeChar() {
+        if(i >= message.length) return;
+        let char = message.charAt(i);
+        if(char === "\n") {
+            element.innerHTML += "<br>";
+            i++;
+            setTimeout(typeChar, lineBreakPause);
+        } else {
+            element.innerHTML += char;
+            const sparkle = document.createElement("div");
+            sparkle.className = "sparkle";
+            sparkle.innerHTML = "✨";
+            sparkle.style.left = (element.offsetLeft + Math.random()*element.offsetWidth) + "px";
+            sparkle.style.top = (element.offsetTop + Math.random()*element.offsetHeight) + "px";
+            document.body.appendChild(sparkle);
+            setTimeout(()=> sparkle.remove(), 500);
+            i++;
+            setTimeout(typeChar, speed);
+        }
+    }
+    typeChar();
+}
+
+/* ======= NO BUTTON FUN ======= */
+function moveNo(btn) {
+    const funnyMessages = [
+        "Are you sure? Think again 😜",
+        "NO isn't an option😂",
+        "You can say NO but not with me 😜"
+    ];
+    alert(funnyMessages[Math.floor(Math.random()*funnyMessages.length)]);
+    btn.style.position = "absolute";
+    btn.style.left = Math.random() * 300 + "px";
+    btn.style.top = Math.random() * 200 + "px";
+}
+
+/* ======= FLOATING HEARTS ======= */
+function createHearts() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 25 + 15) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => { heart.remove(); }, 6000);
+}
+setInterval(createHearts, 400);
+
+/* ======= HIDDEN MESSAGES ON REGISTRATION PHOTOS ======= */
+document.querySelectorAll(".photo-gallery img").forEach((img,index)=>{
+    img.addEventListener("click", ()=>{
+        const messages = [
+            "Remember our first date? 💕",
+            "You make me smile every day 🥰",
+            "I don't need perfect, I just need you Bhavy 💖"
+        ];
+        alert(messages[index]);
+    });
+});
+
+/* ======= FIREWORKS ======= */
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+let particles = [];
+let fireworksStarted = false;
+
+function launchFireworks() {
+    if(fireworksStarted) return;
+    fireworksStarted = true;
+    setInterval(() => {
+        let x = Math.random()*canvas.width;
+        let y = Math.random()*canvas.height/2;
+        for(let i=0;i<100;i++){
+            particles.push({
+                x:x,
+                y:y,
+                radius:3,
+                color:"hsl("+Math.random()*360+",100%,50%)",
+                speedX:(Math.random()-0.5)*7,
+                speedY:(Math.random()-0.5)*7
+            });
+        }
+    },700);
+}
+
+function animate() {
+    requestAnimationFrame(animate);
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach((p,index)=>{
+        p.x+=p.speedX;
+        p.y+=p.speedY;
+        p.radius*=0.96;
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
+        ctx.fillStyle=p.color;
+        ctx.fill();
+        if(p.radius<0.5) particles.splice(index,1);
+    });
+}
+animate();
+
+/* ======= STARRY NIGHT ======= */
+const starsCanvas = document.getElementById("starsCanvas");
+const sctx = starsCanvas.getContext("2d");
+starsCanvas.width = window.innerWidth;
+starsCanvas.height = window.innerHeight;
+let stars = [];
+for(let i=0;i<100;i++){
+    stars.push({x:Math.random()*starsCanvas.width, y:Math.random()*starsCanvas.height, r:Math.random()*2+1});
+}
+function animateStars() {
+    requestAnimationFrame(animateStars);
+    sctx.clearRect(0,0,starsCanvas.width,starsCanvas.height);
+    sctx.fillStyle = "#fff";
+    stars.forEach(star => {
+        sctx.beginPath();
+        sctx.arc(star.x, star.y, star.r, 0, Math.PI*2);
+        sctx.fill();
+    });
+}
+animateStars();
+
+/* ======= FLIP & CHANGE PHOTOS ======= */
+function flipAndChangePhotos(pageNum) {
+    let left = document.querySelectorAll(".pageWithPhotos .left-photo");
+    let right = document.querySelectorAll(".pageWithPhotos .right-photo");
+
+    let leftPhoto, rightPhoto;
+
+    if(pageNum === 2) {
+        leftPhoto = "img/3.jpg";   // Set your 3rd image here
+        rightPhoto = "img/7.jpg";  // Set your 4th image here
+    } else if(pageNum === 3) {
+        leftPhoto = "img/9.jpg";   // Set your 5th image here
+        rightPhoto = "img/8.jpg";  // Set your 6th image here
+    }
+
+    document.querySelector(`#page${pageNum} .left-photo`).classList.add("flip");
+    document.querySelector(`#page${pageNum} .right-photo`).classList.add("flip");
+
+    setTimeout(()=>{
+        document.querySelector(`#page${pageNum} .left-photo`).style.backgroundImage = `url(${leftPhoto})`;
+        document.querySelector(`#page${pageNum} .right-photo`).style.backgroundImage = `url(${rightPhoto})`;
+        document.querySelector(`#page${pageNum} .left-photo`).classList.remove("flip");
+        document.querySelector(`#page${pageNum} .right-photo`).classList.remove("flip");
+    },400);
+}
+</script>
+
+</body>
+</html>
